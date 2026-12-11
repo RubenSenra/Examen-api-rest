@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
@@ -26,19 +28,21 @@ public class Prestamo {
     private Integer dias;
 
     @ManyToOne
-    private Usuario usuario;
+    @JoinTable(name = "usuariosid")
+    private Usuario usuarios;
     @ManyToOne
-    private Libro libro;
+    @JoinTable(name = "librosid")
+    private Libro libros;
 
     public Prestamo() {
     }
 
-    public Prestamo(long id, LocalDate fecha, Integer dias, Usuario usuario, Libro libro) {
+    public Prestamo(long id, LocalDate fecha, Integer dias, Usuario usuarios, Libro libros) {
         this.id = id;
         this.fecha = fecha;
         this.dias = dias;
-        this.usuario = usuario;
-        this.libro = libro;
+        this.usuarios = usuarios;
+        this.libros = libros;
     }
 
     public long getId() {
@@ -65,20 +69,20 @@ public class Prestamo {
         this.dias = dias;
     }
 
-    public Usuario getUsuario() {
-        return usuario;
+    public Usuario getUsuarios() {
+        return usuarios;
     }
 
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
+    public void setUsuarios(Usuario usuarios) {
+        this.usuarios = usuarios;
     }
 
-    public Libro getLibro() {
-        return libro;
+    public Libro getLibros() {
+        return libros;
     }
 
-    public void setLibro(Libro libro) {
-        this.libro = libro;
+    public void setLibros(Libro libros) {
+        this.libros = libros;
     }
 
 }

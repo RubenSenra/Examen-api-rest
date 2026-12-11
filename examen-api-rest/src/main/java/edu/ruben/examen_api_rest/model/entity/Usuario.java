@@ -22,7 +22,7 @@ public class Usuario {
     @Column(nullable = false)
     private String nombre;
 
-    @OneToMany(mappedBy = "usuario")
+    @OneToMany(mappedBy = "usuarios")
     List<Prestamo> prestamos;
 
     public Usuario() {

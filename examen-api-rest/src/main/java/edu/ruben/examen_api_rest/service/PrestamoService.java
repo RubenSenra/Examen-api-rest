@@ -16,13 +16,8 @@ import jakarta.transaction.Transactional;
 @Service
 public class PrestamoService implements IPrestamoServiceImpl {
 
-    private final PrestamoController prestamoController;
     @Autowired
     private IPrestamoRepository prestamoRepository;
-
-    PrestamoService(PrestamoController prestamoController) {
-        this.prestamoController = prestamoController;
-    }
 
     @Override
     @Transactional
@@ -33,7 +28,7 @@ public class PrestamoService implements IPrestamoServiceImpl {
         List<PrestamoResponseDTO> pRDTO = new ArrayList<>();
 
         for (Prestamo p : listaPrestamos) {
-            pRDTO.add(new PrestamoResponseDTO(p.getId(), p.getUsuario(), p.getLibro(), p.getFecha(), p.getDias()));
+            pRDTO.add(new PrestamoResponseDTO(null, null, null, null, null));
         }
 
         return null;
