@@ -28,10 +28,10 @@ public class Prestamo {
     private Integer dias;
 
     @ManyToOne
-
+    @JoinTable(name = "usuario_id")
     private Usuario usuarios;
     @ManyToOne
-
+    @JoinColumn(name = "libro_id")
     private Libro libros;
 
     public Prestamo() {
