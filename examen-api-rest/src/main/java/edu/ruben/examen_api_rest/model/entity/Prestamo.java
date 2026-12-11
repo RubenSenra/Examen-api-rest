@@ -11,7 +11,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "prestamo")
+@Table(name = "prestamos")
 
 public class Prestamo {
 
@@ -28,17 +28,17 @@ public class Prestamo {
     @ManyToOne
     private Usuario usuario;
     @ManyToOne
-    private Usuario libUsuario;
+    private Libro libro;
 
     public Prestamo() {
     }
 
-    public Prestamo(long id, LocalDate fecha, Integer dias, Usuario usuario, Usuario libUsuario) {
+    public Prestamo(long id, LocalDate fecha, Integer dias, Usuario usuario, Libro libro) {
         this.id = id;
         this.fecha = fecha;
         this.dias = dias;
         this.usuario = usuario;
-        this.libUsuario = libUsuario;
+        this.libro = libro;
     }
 
     public long getId() {
@@ -73,12 +73,12 @@ public class Prestamo {
         this.usuario = usuario;
     }
 
-    public Usuario getLibUsuario() {
-        return libUsuario;
+    public Libro getLibro() {
+        return libro;
     }
 
-    public void setLibUsuario(Usuario libUsuario) {
-        this.libUsuario = libUsuario;
+    public void setLibro(Libro libro) {
+        this.libro = libro;
     }
 
 }

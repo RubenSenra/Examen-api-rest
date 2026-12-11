@@ -11,7 +11,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "libro")
+@Table(name = "libros")
 
 public class Libro {
 
@@ -22,7 +22,7 @@ public class Libro {
     @Column(nullable = false, unique = true)
     private String titulo;
 
-    @OneToMany(mappedBy = "usuario")
+    @OneToMany(mappedBy = "libro")
     List<Prestamo> prestamos;
 
     public Libro() {
