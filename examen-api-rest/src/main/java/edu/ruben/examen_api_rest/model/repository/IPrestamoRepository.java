@@ -8,5 +8,5 @@ import edu.ruben.examen_api_rest.model.entity.Prestamo;
 
 public interface IPrestamoRepository extends JpaRepository<Prestamo, Long> {
 
-    List<Prestamo> findById(long id);
+    // List<Prestamo> findById(long id);
 }
